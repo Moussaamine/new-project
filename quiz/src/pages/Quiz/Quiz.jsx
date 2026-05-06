@@ -72,7 +72,6 @@ const Quiz = () => {
   return (
     <div className="h-screen w-full bg-[#fbfbfd] flex flex-col items-center justify-center p-4 md:p-6 overflow-hidden">
       
-      {/* Progress Section */}
       <div className="w-full max-w-3xl mb-4 shrink-0">
         <div className="flex justify-between items-end px-2 mb-2">
           <span className="text-[10px] font-black uppercase tracking-widest text-blue-600 bg-blue-50/50 px-3 py-1 rounded-full">
@@ -88,12 +87,10 @@ const Quiz = () => {
         </div>
       </div>
 
-      {/* Main Question Card */}
       <div 
         key={currentIndex} 
         className="w-full max-w-3xl glass-card flex flex-col max-h-[80vh] animate-slide-up overflow-hidden"
       >
-        {/* Header */}
         <header className="p-6 md:p-10 pb-4 shrink-0">
           <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">
             {currentQ.type} • {currentQ.category || "Development"}
@@ -103,7 +100,6 @@ const Quiz = () => {
           </h2>
         </header>
 
-        {/* 2x2 Grid Options Area */}
         <div className="flex-1 overflow-y-auto px-6 md:px-10 py-2 custom-scrollbar">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-4">
             {currentQ.options.map((option, idx) => {
@@ -125,7 +121,6 @@ const Quiz = () => {
                     {option}
                   </span>
                   
-                  {/* Selection Indicator */}
                   <div className={`w-5 h-5 shrink-0 rounded-full border-2 flex items-center justify-center transition-all ${
                     isSelected ? 'border-blue-500 bg-blue-500' : 'border-slate-300'
                   }`}>
@@ -137,7 +132,6 @@ const Quiz = () => {
           </div>
         </div>
 
-        {/* Footer Action */}
         <footer className="p-6 md:p-10 pt-4 shrink-0 bg-white/50 backdrop-blur-sm border-t border-slate-50">
           <button
             onClick={handleNext}

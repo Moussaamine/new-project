@@ -9,22 +9,19 @@ const Home = () => {
   const handleStart = (e) => {
     e.preventDefault();
     
-    // Validation: Ensure username is provided 
     if (username.trim().length < 3) {
       setError('Username must be at least 3 characters.');
       return;
     }
 
-    // Save to localStorage to simulate a session 
     localStorage.setItem('quiz_username', username.trim());
     
-    // Navigate to the Quiz interface [cite: 31]
     navigate('/quiz');
   };
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 px-4">
-      {/* Clean, intuitive interface  */}
+      {}
       <div className="bg-white p-8 md:p-12 rounded-3xl shadow-xl w-full max-w-md border border-slate-100">
         <header className="text-center mb-10">
           <h1 className="text-3xl font-bold text-slate-800">Quiz Platform</h1>

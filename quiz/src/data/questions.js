@@ -1,5 +1,4 @@
 export const QUESTION_BANK = [
-  // --- HTML ---
   {
     id: 1,
     category: "HTML",
@@ -17,7 +16,6 @@ export const QUESTION_BANK = [
     correctAnswer: ["<br>", "<img>", "<input>"]
   },
   
-  // --- CSS ---
   {
     id: 3,
     category: "HTML",
@@ -35,7 +33,6 @@ export const QUESTION_BANK = [
     correctAnswer: ["justify-content", "align-items"]
   },
 
-  // --- TAILWIND CSS ---
   {
     id: 5,
     category: "HTML",
@@ -61,7 +58,6 @@ export const QUESTION_BANK = [
     correctAnswer: ["text-red-500", "hover:text-red-600"]
   },
 
-  // --- JAVASCRIPT ---
   {
     id: 8,
     category: "HTML",
@@ -96,7 +92,6 @@ export const QUESTION_BANK = [
     correctAnswer: "let"
   },
 
-  // --- REACT ---
   {
     id: 12,
     category: "HTML",
@@ -146,7 +141,6 @@ export const QUESTION_BANK = [
     correctAnswer: ["Only call hooks at the top level", "Only call hooks from React functions"]
   },
 
-  // --- GENERAL WEB ---
   {
     id: 18,
     category: "HTML",

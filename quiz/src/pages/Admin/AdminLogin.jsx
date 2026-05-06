@@ -7,7 +7,7 @@ const AdminLogin = () => {
 
   const handleLogin = (e) => {
     e.preventDefault();
-    // Simple authentication
+    
     if (password === 'admin123') {
       localStorage.setItem('is_admin', 'true');
       navigate('/admin/dashboard');

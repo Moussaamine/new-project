@@ -19,7 +19,6 @@
     @apply bg-white/70 backdrop-blur-2xl border border-white/20 rounded-[2.5rem] shadow-apple;
   }
 
-  /* Smooth Slide-up and Fade animation */
   @keyframes slideUp {
     from { 
       opacity: 0; 

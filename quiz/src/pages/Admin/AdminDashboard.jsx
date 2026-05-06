@@ -11,10 +11,8 @@ const AdminDashboard = () => {
   useEffect(() => {
     if (localStorage.getItem('is_admin') !== 'true') navigate('/admin/login');
     
-    // Load attempts
     setAttempts(JSON.parse(localStorage.getItem('quiz_attempts') || '[]').reverse());
     
-    // Load or Initialize Questions in LocalStorage
     const savedQs = localStorage.getItem('persistent_questions');
     if (savedQs) {
       setQuestions(JSON.parse(savedQs));
@@ -24,14 +22,12 @@ const AdminDashboard = () => {
     }
   }, [navigate]);
 
-  // --- CRUD FUNCTIONS ---
   const addQuestion = (e) => {
     e.preventDefault();
     const formattedQ = {
       ...newQ,
       id: Date.now(),
       options: newQ.options.split(',').map(o => o.trim()),
-      // If MCQ, split correct answers by comma too
       correctAnswer: newQ.type === 'MCQ' ? newQ.correctAnswer.split(',').map(o => o.trim()) : newQ.correctAnswer
     };
     const updated = [...questions, formattedQ];
@@ -58,7 +54,6 @@ const AdminDashboard = () => {
           <button onClick={() => { localStorage.removeItem('is_admin'); navigate('/'); }} className="text-sm font-bold text-red-500">Logout</button>
         </header>
 
-        {/* 1. ADD QUESTION FORM */}
         <section className="bg-white p-8 rounded-[2rem] shadow-apple border border-slate-100">
           <h2 className="text-xl font-bold mb-6">Create New Question</h2>
           <form onSubmit={addQuestion} className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -73,7 +68,6 @@ const AdminDashboard = () => {
           </form>
         </section>
 
-        {/* 2. QUESTION LIST (EDIT/DELETE) */}
         <section className="bg-white p-8 rounded-[2rem] shadow-apple border border-slate-100">
           <h2 className="text-xl font-bold mb-6">Question Bank ({questions.length})</h2>
           <div className="max-h-80 overflow-y-auto space-y-3 pr-2">
@@ -91,7 +85,6 @@ const AdminDashboard = () => {
           </div>
         </section>
 
-        {/* 3. USER ATTEMPTS */}
         <section className="bg-white rounded-[2rem] shadow-apple border border-slate-100 overflow-hidden">
           <div className="p-8 border-b border-slate-50">
             <h2 className="text-xl font-bold">User Attempts</h2>

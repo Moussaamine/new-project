@@ -23,14 +23,12 @@ const Results = () => {
   const calculateScore = (questions, answers) => {
     let totalCorrect = 0;
     const evaluation = questions.map((q) => {
-      // Use fallback to empty array or string to prevent 'undefined' errors
       const userAnswer = answers[q.id];
       let isCorrect = false;
 
       if (q.type === 'SCQ') {
         isCorrect = userAnswer === q.correctAnswer;
       } else {
-        // MCQ logic: Added safety check Array.isArray and optional chaining
         isCorrect = 
           Array.isArray(userAnswer) &&
           Array.isArray(q.correctAnswer) &&
@@ -46,7 +44,6 @@ const Results = () => {
     setScore(finalScore);
     setDetails(evaluation);
 
-    // Save to attempts for Admin Dashboard [cite: 18, 34]
     const attempts = JSON.parse(localStorage.getItem('quiz_attempts') || '[]');
     attempts.push({
       username: localStorage.getItem('quiz_username') || 'Anonymous',
@@ -62,7 +59,6 @@ const Results = () => {
         <h1 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">Quiz Completed</h1>
         <h2 className="text-3xl font-bold text-slate-800 mb-8">Great Job, {username}!</h2>
         
-        {/* Score Circle */}
         <div className="inline-flex items-center justify-center w-40 h-40 rounded-full border-8 border-blue-50 bg-blue-50 mb-8">
           <div className="text-center">
             <span className="text-5xl font-black text-blue-600">{score}</span>
@@ -89,7 +85,6 @@ const Results = () => {
         </button>
       </div>
 
-      {/* Review Section */}
       <div className="w-full max-w-3xl mt-10 space-y-4">
         <h3 className="text-lg font-bold text-slate-800 ml-2 mb-4">Review Your Answers</h3>
         {details.map((q, idx) => (
